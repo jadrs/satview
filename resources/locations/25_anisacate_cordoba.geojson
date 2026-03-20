@@ -1,0 +1,24 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Anisacate, Cordoba",
+        "short_name": "ANISACATE"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-64.44500, -31.69500],
+            [-64.44500, -31.74500],
+            [-64.37500, -31.74500],
+            [-64.37500, -31.69500],
+            [-64.44500, -31.69500]
+          ]
+        ]
+      }
+    }
+  ]
+}

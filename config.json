@@ -1,0 +1,43 @@
+{
+	"paths": {
+		"cache": "data/cache",
+		"downloads": "data/downloads",
+		"snap_root": "third-party/snap",
+		"locations": "resources/locations",
+		"crs": "resources/crs"
+	},
+	"ingestors": {
+		"era5_land": {
+			"cdsapi_url": "https://cds.climate.copernicus.eu/api",
+			"cdsapi_key": null,
+			"variables": ["u10", "v10", "t2m", "tp", "d2m", "sp"],
+			"derive": ["wind_speed", "wind_direction", "relative_humidity"],
+			"default_hour": "12:00",
+			"request_timeout": 600
+		},
+		"sentinel": {
+			"catalogue_url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products",
+			"token_url": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token",
+			"download_url": "https://download.dataspace.copernicus.eu/odata/v1/Products",
+			"api_key": "resources/sentinel/apikey.txt",
+			"download": {
+				"max_download_rounds": 30,
+				"round_wait": 1800
+			},
+			"sentinel_1": {
+				"product_type": "GRD",
+				"graph_file": "resources/sentinel/s1_grd_preprocessing.xml"
+			},
+			"sentinel_2": {
+				"product_type": "S2MSI2A",
+				"cloudcoverpercentage": 5,
+				"cloud_validation": {
+					"enabled": true,
+					"min_clear_fraction": 0.90,
+					"relax_cloud_cover_query": 10,
+					"candidates_per_window": 3
+				}
+			}
+		}
+	}
+}
