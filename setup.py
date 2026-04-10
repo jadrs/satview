@@ -18,6 +18,7 @@ setup(
         "sentinel": ["requests>=2.28.0", "tqdm>=4.60.0"],
         "mp4": ["matplotlib>=3.4.2"],
         "era5": ["cdsapi>=0.7.0", "netCDF4>=1.6.0"],
+        "analysis": ["pandas>=2.0.0"],
     },
     scripts=[
         "bin/download.py",
