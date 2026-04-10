@@ -45,11 +45,12 @@ def _find_product_near_date(cache_root, loc_id, target_date, window_days=14, min
     """Find the best cloud-free S2 product near *target_date*."""
     d_start = target_date - timedelta(days=window_days)
     d_end = target_date + timedelta(days=window_days)
-    products = find_products(cache_root, "sentinel_2", (d_start, d_end))
+    products = find_products(os.path.join(cache_root, loc_id), "sentinel_2", (d_start, d_end))
 
     best = None
+    best_dt = None
     best_clear = -1.0
-    for p in products:
+    for dt, p in products:
         for name in ("SCL.tif", "SCL_20m.tif"):
             scl = os.path.join(p, name)
             if os.path.exists(scl):
@@ -57,10 +58,11 @@ def _find_product_near_date(cache_root, loc_id, target_date, window_days=14, min
                 if clear > best_clear:
                     best_clear = clear
                     best = p
+                    best_dt = dt
                 break
 
     if best_clear >= min_clear:
-        return best, extract_date(best), best_clear
+        return best, best_dt, best_clear
     return None, None, 0.0
 
 

@@ -36,12 +36,11 @@ from polar_plot import render
 
 def collect_ndvi_records(cache_root, loc_id, date_start, date_end, min_clear, logger):
     """Build list of {date, ndvi} dicts for all qualifying S2 products."""
-    products = find_products(cache_root, "sentinel_2", (date_start, date_end))
+    products = find_products(os.path.join(cache_root, loc_id), "sentinel_2", (date_start, date_end))
     logger.info(f"Found {len(products)} S2 products, filtering by cloud cover…")
 
     records = []
-    for product_dir in products:
-        dt = extract_date(product_dir)
+    for dt, product_dir in products:
         if dt is None:
             continue
 

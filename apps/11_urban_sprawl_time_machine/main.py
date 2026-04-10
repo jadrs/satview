@@ -116,13 +116,12 @@ def build_timelapse(cfg, loc_id, fps=2, output="sprawl_timelapse.gif"):
             frame_paths.append(frame_path)
 
         # --- Sentinel-2 frames (2015+) ---
-        products = find_products(cache_root, "sentinel_2",
+        products = find_products(os.path.join(cache_root, loc_id), "sentinel_2",
                                   (datetime(2015, 1, 1), datetime.utcnow()))
         # One frame per year (most cloud-free)
         from satview.quality import scl_clear_fraction
         by_year = {}
-        for p in products:
-            dt = extract_date(p)
+        for dt, p in products:
             if dt is None:
                 continue
             for name in ("SCL.tif", "SCL_20m.tif"):

@@ -44,10 +44,9 @@ TIMESERIES_FILE = os.path.join(DATA_DIR, "timeseries.json")
 
 def _scan_ndvi_timeseries(cache_root, loc_id, date_start, date_end, min_clear, logger):
     """Build list of {date, ndvi} dicts from the S2 cache."""
-    products = find_products(cache_root, "sentinel_2", (date_start, date_end))
+    products = find_products(os.path.join(cache_root, loc_id), "sentinel_2", (date_start, date_end))
     records = []
-    for product_dir in products:
-        dt = extract_date(product_dir)
+    for dt, product_dir in products:
         if dt is None:
             continue
         for name in ("SCL.tif", "SCL_20m.tif"):

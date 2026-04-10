@@ -107,12 +107,14 @@ def discover_sources(cfg: dict) -> list:
         from animate import find_products, extract_date
         from satview.quality import scl_clear_fraction
 
-        s2_products = find_products(cache_root, "sentinel_2",
-                                    (datetime(2015, 1, 1), datetime.utcnow()))
+        s2_products = []
+        for loc in os.listdir(cache_root):
+            if os.path.isdir(os.path.join(cache_root, loc, "sentinel_2")):
+                s2_products.extend(find_products(os.path.join(cache_root, loc), "sentinel_2",
+                                                  (datetime(2015, 1, 1), datetime.utcnow())))
         # Group by year, keep clearest product
         best_per_year: dict[int, tuple[float, str]] = {}
-        for p in s2_products:
-            dt = extract_date(p)
+        for dt, p in s2_products:
             if dt is None:
                 continue
             year = dt.year

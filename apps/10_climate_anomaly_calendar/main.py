@@ -74,10 +74,9 @@ def _build_ndvi_anomaly_dict(cfg, loc_id, years, logger):
     d_start = datetime(min(years) - 9, 1, 1)
     d_end = datetime(max(years), 12, 31)
 
-    products = find_products(cache_root, "sentinel_2", (d_start, d_end))
+    products = find_products(os.path.join(cache_root, loc_id), "sentinel_2", (d_start, d_end))
     records = []
-    for p in products:
-        dt = extract_date(p)
+    for dt, p in products:
         if dt is None:
             continue
         v = compute_ndvi_mean(p)

@@ -100,11 +100,10 @@ def build_timeseries(cfg, loc_id, min_clear=0.60):
     os.makedirs(os.path.dirname(TIMESERIES_CSV), exist_ok=True)
 
     centerline = load_centerline(CENTERLINE_PATH)
-    products = find_products(cache_root, "sentinel_2", (datetime(2015, 1, 1), datetime.utcnow()))
+    products = find_products(os.path.join(cache_root, loc_id), "sentinel_2", (datetime(2015, 1, 1), datetime.utcnow()))
 
     records = []
-    for product_dir in products:
-        dt = extract_date(product_dir)
+    for dt, product_dir in products:
         if dt is None:
             continue
 

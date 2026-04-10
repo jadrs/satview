@@ -67,15 +67,9 @@ def find_best_product(cache_path, loc_id, days_back, preset_bands, min_clear, lo
 
     date_end = datetime.utcnow()
     date_start = date_end - timedelta(days=days_back)
-    products = find_products(cache_path, "sentinel_2", (date_start, date_end))
-
-    # Sort newest-first
-    dated = []
-    for p in products:
-        dt = extract_date(p)
-        if dt:
-            dated.append((dt, p))
-    dated.sort(key=lambda x: x[0], reverse=True)
+    # find_products returns (dt, path) tuples sorted oldest-first
+    products = find_products(os.path.join(cache_path, loc_id), "sentinel_2", (date_start, date_end))
+    dated = sorted(products, key=lambda x: x[0], reverse=True)
 
     for dt, product_dir in dated:
         # Check cloud cover
@@ -106,12 +100,22 @@ def render_wallpaper(product_dir, preset_bands, output_path, logger):
     is_rgb = len(preset_bands) == 3
     image = raster_to_frame(raster, is_rgb)
 
+    # Crop to valid-data bounding box (remove black NoData borders)
+    import numpy as np
+    from PIL import Image as PILImage
+    arr = np.array(image)
+    valid_rows = np.any(arr > 0, axis=(1, 2))
+    valid_cols = np.any(arr > 0, axis=(0, 2))
+    if valid_rows.any() and valid_cols.any():
+        r0, r1 = np.where(valid_rows)[0][[0, -1]]
+        c0, c1 = np.where(valid_cols)[0][[0, -1]]
+        image = image.crop((c0, r0, c1 + 1, r1 + 1))
+
     # Upscale to a reasonable wallpaper resolution if needed
     if image.width < 1920:
         scale = max(1.0, 1920.0 / image.width)
         new_w = int(image.width * scale)
         new_h = int(image.height * scale)
-        from PIL import Image as PILImage
         image = image.resize((new_w, new_h), PILImage.LANCZOS)
 
     image.save(output_path)

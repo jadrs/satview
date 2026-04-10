@@ -149,13 +149,12 @@ def render_all(cfg, loc_id, min_clear=0.60, force=False):
     output_root = os.path.join(os.path.dirname(__file__), "panels")
     os.makedirs(output_root, exist_ok=True)
 
-    products = find_products(cache_root, "sentinel_2", (datetime(2015, 1, 1), datetime.utcnow()))
+    products = find_products(os.path.join(cache_root, loc_id), "sentinel_2", (datetime(2015, 1, 1), datetime.utcnow()))
     logger.info(f"Found {len(products)} S2 products to process.")
 
     # Build NDVI time series for baseline computation
     ndvi_records = []
-    for p in products:
-        dt = extract_date(p)
+    for dt, p in products:
         if dt is None:
             continue
         v = compute_ndvi_mean(p)
@@ -173,8 +172,7 @@ def render_all(cfg, loc_id, min_clear=0.60, force=False):
     # Index for fast JSON lookup
     index = {}
 
-    for product_dir in products:
-        dt = extract_date(product_dir)
+    for dt, product_dir in products:
         if dt is None:
             continue
 

@@ -76,12 +76,15 @@ def find_nearest_product(
 
     d_start = target_date - timedelta(days=window_days)
     d_end = target_date + timedelta(days=window_days)
-    products = find_products(cache_root, "sentinel_2", (d_start, d_end))
+    # Scan all loc subdirs in the cache root
+    products = []
+    for loc in os.listdir(cache_root):
+        if os.path.isdir(os.path.join(cache_root, loc, "sentinel_2")):
+            products.extend(find_products(os.path.join(cache_root, loc), "sentinel_2", (d_start, d_end)))
 
     best = None
     best_score = float("inf")
-    for p in products:
-        dt = extract_date(p)
+    for dt, p in products:
         if dt is None:
             continue
         days_diff = abs((dt - target_date).days)

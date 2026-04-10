@@ -62,11 +62,11 @@ def _save_json(path, data):
 
 def _get_era5_weather(cache_root, loc_id, target_date, logger):
     """Read ERA5 weather for the closest product to target_date."""
-    products = find_products(cache_root, "sentinel_2", (
+    products = find_products(os.path.join(cache_root, loc_id), "sentinel_2", (
         target_date - timedelta(days=5), target_date
     ))
     era5_dir = None
-    for p in sorted(products, key=lambda x: abs((extract_date(x) - target_date).days)):
+    for _, p in sorted(products, key=lambda x: abs((x[0] - target_date).days)):
         d = find_era5_dir(p, cache_root)
         if d:
             era5_dir = d

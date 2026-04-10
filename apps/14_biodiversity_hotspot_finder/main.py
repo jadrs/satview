@@ -76,11 +76,14 @@ def build_heatmap(cfg):
     # Add NDVI from most recent S2 product
     from animate import find_products, extract_date
     cache_root = cfg["paths"]["cache"]
-    products = find_products(cache_root, "sentinel_2", (datetime(2023, 1, 1), datetime.utcnow()))
-    if products:
+    all_products = []
+    for loc in os.listdir(cache_root):
+        if os.path.isdir(os.path.join(cache_root, loc, "sentinel_2")):
+            all_products.extend(find_products(os.path.join(cache_root, loc), "sentinel_2", (datetime(2023, 1, 1), datetime.utcnow())))
+    if all_products:
         from satview.quality import scl_clear_fraction
         best = None; best_clear = 0.0
-        for p in products:
+        for _, p in all_products:
             for name in ("SCL.tif", "SCL_20m.tif"):
                 scl = os.path.join(p, name)
                 if os.path.exists(scl):

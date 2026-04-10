@@ -47,7 +47,7 @@ def _best_product(products, cache_root, min_clear=0.65):
     """Return the product with best cloud-free fraction from a list."""
     best = None
     best_clear = -1.0
-    for p in products:
+    for _, p in products:
         for name in ("SCL.tif", "SCL_20m.tif"):
             scl_path = os.path.join(p, name)
             if os.path.exists(scl_path):
@@ -103,8 +103,8 @@ def detect_event(
     post_start = fire_end + timedelta(days=1)
     post_end = fire_end + timedelta(days=post_window)
 
-    pre_products = find_products(cache_root, "sentinel_2", (pre_start, pre_end))
-    post_products = find_products(cache_root, "sentinel_2", (post_start, post_end))
+    pre_products = find_products(os.path.join(cache_root, loc_id), "sentinel_2", (pre_start, pre_end))
+    post_products = find_products(os.path.join(cache_root, loc_id), "sentinel_2", (post_start, post_end))
 
     pre_dir, pre_clear = _best_product(pre_products, cache_root, min_clear)
     post_dir, post_clear = _best_product(post_products, cache_root, min_clear)
