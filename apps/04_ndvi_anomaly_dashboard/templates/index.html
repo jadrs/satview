@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NDVI Anomaly Dashboard — Paravachasca</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Paravachasca Valley</h1>
+    <p class="subtitle">NDVI Anomaly Dashboard</p>
+  </header>
+
+  <div class="hero">
+    <div class="anomaly-card" id="anomaly-card">
+      <div class="z-score" id="z-score">–</div>
+      <div class="z-label">Z-score</div>
+      <div class="status-badge" id="status-badge">Loading…</div>
+    </div>
+    <div class="meta-info">
+      <div class="meta-row">
+        <span class="meta-key">Current NDVI</span>
+        <span class="meta-val" id="current-ndvi">–</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-key">Latest image</span>
+        <span class="meta-val" id="latest-date">–</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-key">Data refreshed</span>
+        <span class="meta-val" id="updated-at">–</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="charts">
+    <div class="chart-card">
+      <h2>NDVI — 12 months</h2>
+      <canvas id="ndvi-chart"></canvas>
+    </div>
+    <div class="chart-card">
+      <h2>Temperature (°C)</h2>
+      <canvas id="temp-chart"></canvas>
+    </div>
+    <div class="chart-card">
+      <h2>Precipitation (mm)</h2>
+      <canvas id="precip-chart"></canvas>
+    </div>
+  </section>
+
+  <footer>
+    <p>Data: Sentinel-2 L2A (ESA Copernicus) + ERA5-Land (ECMWF) · satview</p>
+  </footer>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

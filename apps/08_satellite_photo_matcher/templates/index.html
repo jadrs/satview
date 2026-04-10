@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🛰 Satellite Photo Matcher</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🛰 Satellite Photo Matcher</h1>
+    <p class="subtitle">Upload a geotagged photo to see it from space</p>
+  </header>
+
+  <div class="upload-zone" id="upload-zone">
+    <input type="file" id="file-input" accept="image/jpeg,image/jpg" hidden>
+    <div class="upload-prompt" id="upload-prompt">
+      <div class="upload-icon">📷</div>
+      <p>Drag &amp; drop a JPEG photo here, or click to browse</p>
+      <p class="muted">Must have GPS EXIF data (enable location in camera settings)</p>
+    </div>
+    <img id="preview-img" style="display:none; max-height:200px; border-radius:8px;">
+  </div>
+
+  <div id="loading" style="display:none; text-align:center; padding:2rem;">
+    <div class="spinner"></div>
+    <p>Searching for matching satellite imagery…</p>
+  </div>
+
+  <div id="error-msg" style="display:none;" class="error"></div>
+
+  <div id="result" style="display:none;">
+    <div class="meta-grid">
+      <div class="meta-item">
+        <div class="meta-key">Photo coordinates</div>
+        <div class="meta-val" id="coords">–</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-key">Photo date</div>
+        <div class="meta-val" id="photo-date">–</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-key">Satellite date</div>
+        <div class="meta-val" id="sat-date">–</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-key">NDVI at location</div>
+        <div class="meta-val" id="ndvi-val">–</div>
+      </div>
+    </div>
+
+    <div class="weather-row" id="weather-row"></div>
+
+    <div class="chips">
+      <div class="chip-card">
+        <h3>Your photo</h3>
+        <img id="photo-thumb" src="" alt="Your photo">
+      </div>
+      <div class="chip-card">
+        <h3>True color (Sentinel-2)</h3>
+        <img id="tc-chip" src="" alt="True color chip">
+      </div>
+      <div class="chip-card">
+        <h3>NDVI</h3>
+        <img id="ndvi-chip" src="" alt="NDVI chip">
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

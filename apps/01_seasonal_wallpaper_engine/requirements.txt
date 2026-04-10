@@ -1,0 +1,2 @@
+# No additional dependencies beyond the satview package.
+# satview[sentinel] provides: rasterio, numpy, Pillow, requests, tqdm

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥 Fire Lookout Tower — Paravachasca</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="/static/lookout.css">
+</head>
+<body>
+<div id="header">
+  <h1>🔥 Fire Lookout Tower</h1>
+  <span id="alert-bar"></span>
+</div>
+
+<div id="main">
+  <div id="map"></div>
+  <div id="panel">
+    <div class="card" id="fwi-card">
+      <h2>Fire Weather Index</h2>
+      <div class="fwi-number" id="fwi-value">–</div>
+      <div class="danger-badge" id="danger-badge">Loading…</div>
+      <table class="fwi-table" id="fwi-table">
+        <tr><td>FFMC</td><td id="ffmc">–</td></tr>
+        <tr><td>DMC</td><td id="dmc">–</td></tr>
+        <tr><td>DC</td><td id="dc">–</td></tr>
+        <tr><td>ISI</td><td id="isi">–</td></tr>
+        <tr><td>BUI</td><td id="bui">–</td></tr>
+      </table>
+    </div>
+    <div class="card" id="weather-card">
+      <h2>Current Conditions</h2>
+      <div class="weather-grid" id="weather-grid"></div>
+    </div>
+    <div class="card">
+      <h2>Active Fires</h2>
+      <div id="fire-count">–</div>
+      <p class="muted" id="updated-at">–</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/static/lookout.js"></script>
+</body>
+</html>
