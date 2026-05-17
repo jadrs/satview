@@ -684,10 +684,11 @@ class SentinelIngestor(Ingestor):
                               result.stderr[-2000:] if result.stderr else "")
             result.check_returncode()  # raises CalledProcessError
 
-    @abstractmethod
-    def _parse_date(self, pr: str) -> str:
-        pass
-
+    def _parse_date(self, product: str) -> str:
+        parts = os.path.splitext(product)[0].split("_")
+        #return parts[-1][:8]  # last segment is always YYYYMMDD
+        return parts[-1]
+    
     @abstractmethod
     def process(self, location: str, products: dict) -> list:
         pass
@@ -739,17 +740,12 @@ class Sentinel1Ingestor(SentinelIngestor):
             extra_params=["-Pfilter=Refined Lee"],
         )
 
-    def _parse_date(self, product: str) -> str:
-        parts = os.path.split(os.path.splitext(product)[0])[1].split("_")
-        return parts[-1][:8]  # last segment is always YYYYMMDD
-
     def process(self, loc: str, products: dict) -> list:
         downloads_path, cache_path = self.paths(loc)
         os.makedirs(cache_path, exist_ok=True)
         ref_crs, loc_poly = self._location_geom(loc)
 
         date, product_idxs, product_groups = self._group_by_date(products)
-
         product_type = self.cfg["ingestors"]["sentinel"]["sentinel_1"]["product_type"]
 
         processed_products = []
@@ -1125,10 +1121,6 @@ class Sentinel2Ingestor(SentinelIngestor):
 
         return processed
 
-    def _parse_date(self, product: str) -> str:
-        parts = os.path.split(os.path.splitext(product)[0])[1].split("_")
-        return parts[-1][:8]  # last segment is always YYYYMMDD
-
     def process(self, loc: str, products: dict) -> list:
         downloads_path, cache_path = self.paths(loc)
         os.makedirs(cache_path, exist_ok=True)
@@ -1138,7 +1130,7 @@ class Sentinel2Ingestor(SentinelIngestor):
 
         # allow Sentinel-2 1C and 2A products
         product_type = self.cfg["ingestors"]["sentinel"]["sentinel_2"]["product_type"]
-
+        
         processed_products = []
 
         def safedir(pr):  # get the dir name of he uncompress product
@@ -1153,10 +1145,9 @@ class Sentinel2Ingestor(SentinelIngestor):
             out_dirname = os.path.join(cache_path, pgroupname)
 
             for band, file_pattern in self._band_files[product_type].items():
-
                 out_fname = os.path.join(out_dirname, f"{band}.tif")
-                if self._output_covers_aoi(out_fname, ref_crs, loc_poly):
-                    continue
+                #if self._output_covers_aoi(out_fname, ref_crs, loc_poly):
+                #    continue
 
                 # decompress .zip files if necessary
                 for pr in pgroup:

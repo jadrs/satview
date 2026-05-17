@@ -1,7 +1,5 @@
 from abc import ABC, abstractmethod
 
-import contextlib
-
 import os
 
 import glob
@@ -216,8 +214,9 @@ class Ingestor(ABC):
                 reproject_inplace(tmp_f, crs=ref_crs, resolution=None)
                 tmp_fnames.append(tmp_f)
 
-            with contextlib.ExitStack() as stack:
-                src = [stack.enter_context(rio.open(f)) for f in tmp_fnames]
+            src = []
+            try:
+                src = [rio.open(f) for f in tmp_fnames]
                 crs = [s.crs for s in src]
 
                 if len(set(crs)) != 1:
@@ -250,6 +249,9 @@ class Ingestor(ABC):
                 with rio.open(out_fname_part, "w", **meta) as dst:
                     dst.write(im)
                 os.replace(out_fname_part, out_fname)
+            finally:
+                for s in src:
+                    s.close()
 
     def _output_covers_aoi(self, out_fname, ref_crs, poly, tol=1.0):
         """Check whether an existing output TIF fully covers the current AOI.
